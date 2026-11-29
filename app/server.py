@@ -1,39 +1,15 @@
 import os
-import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
 
 import httpx
-import uvicorn
 from bs4 import BeautifulSoup
 from fastmcp import FastMCP
 from markdownify import markdownify
-from starlette.requests import Request
-from starlette.responses import PlainTextResponse
+from sesamcp import server
 
 DOCS_BASE_URL_ENV = "DOCS_BASE_URL"
 DEFAULT_DOCS_BASE_URL = "https://docs.teamscale.com"
-
-MCP_HOST_ENV = "MCP_HOST"
-MCP_PORT_ENV = "MCP_PORT"
-MCP_PATH_ENV = "MCP_PATH"
-MCP_ALLOWED_HOSTS_ENV = "MCP_ALLOWED_HOSTS"
-
-DEFAULT_HOST = "0.0.0.0"
-DEFAULT_PORT = 8082
-# A distinct path from the sibling teamscale-mcp REST API server (which serves
-# `/mcp`), so both can sit behind one host without colliding.
-DEFAULT_PATH = "/docs-mcp"
-HEALTH_PATH = "/health"
-
-
-def register_health(mcp: FastMCP) -> None:
-    """Add an unauthenticated health endpoint for container healthchecks."""
-
-    @mcp.custom_route(HEALTH_PATH, methods=["GET"])
-    async def health(_request: Request):
-        return PlainTextResponse("ok")
-
 
 SITEMAP_PATH = "/sitemap.xml"
 
@@ -174,36 +150,19 @@ def build_server(client: httpx.AsyncClient | None = None) -> FastMCP:
     if client is None:
         client = httpx.AsyncClient(base_url=base_url, timeout=30, follow_redirects=True)
     mcp = FastMCP(name="Teamscale Docs MCP")
-    register_health(mcp)
+    server.register_routes(mcp)
     register_list_documentation(mcp, client)
     register_get_documentation_page(mcp, client, base_url)
     return mcp
 
 
-def serve(mcp: FastMCP) -> None:
-    """Serve the MCP server over streamable HTTP (no auth middleware)."""
-    host = os.environ.get(MCP_HOST_ENV, DEFAULT_HOST)
-    port = int(os.environ.get(MCP_PORT_ENV, DEFAULT_PORT))
-    path = os.environ.get(MCP_PATH_ENV, DEFAULT_PATH)
-
-    allowed = os.environ.get(MCP_ALLOWED_HOSTS_ENV, "").strip()
-    if allowed:
-        hosts = [h.strip() for h in allowed.split(",") if h.strip()]
-        app = mcp.http_app(path=path, allowed_hosts=hosts)
-        print(f"Host protection ON; allowed hosts (plus localhost): {hosts}",
-              file=sys.stderr)
-    else:
-        app = mcp.http_app(path=path, host_origin_protection=False)
-        print(f"Host protection OFF (any Host accepted) -- set "
-              f"{MCP_ALLOWED_HOSTS_ENV} to restrict.", file=sys.stderr)
-
-    print(f"Serving Teamscale Docs MCP on http://{host}:{port}{path}",
-          file=sys.stderr)
-    uvicorn.run(app, host=host, port=port)
+def build_app(client: httpx.AsyncClient | None = None):
+    """The app production serves: Sesamcp's, open, since the docs are public."""
+    return server.app_from_env(build_server(client), "open")
 
 
 def main():
-    serve(build_server())
+    server.run(build_app())
 
 
 if __name__ == "__main__":

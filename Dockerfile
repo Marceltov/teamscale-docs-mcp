@@ -11,6 +11,8 @@ ENV UV_PYTHON_PREFERENCE=only-system \
 
 WORKDIR /app
 COPY app/pyproject.toml app/uv.lock ./
+# sesamcp is pinned by git commit until it is released
+RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates
 RUN uv sync --frozen --no-dev
 
 # ---- runtime: slim python with just the venv + app (no uv) ----
@@ -25,7 +27,8 @@ WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY app/server.py ./
 
-ENV PATH="/app/.venv/bin:$PATH"
+# a path and port of their own, so it can share a host with teamscale-mcp
+ENV PATH="/app/.venv/bin:$PATH" MCP_PORT=8082 MCP_PATH=/docs-mcp
 
 EXPOSE 8082
 

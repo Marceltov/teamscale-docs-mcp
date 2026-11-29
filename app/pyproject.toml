@@ -3,11 +3,11 @@ name = "teamscale_docs_mcp"
 version = "0.1.0"
 description = "Standalone MCP server exposing Teamscale's public documentation over HTTP"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
-    "fastmcp>=3.0.0",
+    "fastmcp>=4.2.6",
     "httpx>=0.28.1",
-    "uvicorn>=0.30",
+    "sesamcp @ git+https://github.com/Marceltov/sesamcp@9b631307f5f1e9bc3776e5ddf980059e1f618128",
     "beautifulsoup4>=4.12",
     "markdownify>=0.13",
 ]
