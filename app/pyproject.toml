@@ -7,7 +7,7 @@ requires-python = ">=3.12"
 dependencies = [
     "fastmcp>=4.2.6",
     "httpx>=0.28.1",
-    "sesamcp @ git+https://github.com/Marceltov/sesamcp@9b631307f5f1e9bc3776e5ddf980059e1f618128",
+    "sesamcp @ git+https://github.com/Marceltov/sesamcp@705fcce92e572466979a821b99cb3fe764a04929#subdirectory=python",
     "beautifulsoup4>=4.12",
     "markdownify>=0.13",
 ]

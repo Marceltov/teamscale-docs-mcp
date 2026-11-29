@@ -1340,7 +1340,7 @@ wheels = [
 [[package]]
 name = "sesamcp"
 version = "0.2.0"
-source = { git = "https://github.com/Marceltov/sesamcp?rev=9b631307f5f1e9bc3776e5ddf980059e1f618128#9b631307f5f1e9bc3776e5ddf980059e1f618128" }
+source = { git = "https://github.com/Marceltov/sesamcp?subdirectory=python&rev=705fcce92e572466979a821b99cb3fe764a04929#705fcce92e572466979a821b99cb3fe764a04929" }
 dependencies = [
     { name = "argon2-cffi" },
     { name = "fastmcp" },
@@ -1422,7 +1422,7 @@ requires-dist = [
     { name = "fastmcp", specifier = ">=4.2.6" },
     { name = "httpx", specifier = ">=0.28.1" },
     { name = "markdownify", specifier = ">=0.13" },
-    { name = "sesamcp", git = "https://github.com/Marceltov/sesamcp?rev=9b631307f5f1e9bc3776e5ddf980059e1f618128" },
+    { name = "sesamcp", git = "https://github.com/Marceltov/sesamcp?subdirectory=python&rev=705fcce92e572466979a821b99cb3fe764a04929" },
 ]
 
 [package.metadata.requires-dev]
