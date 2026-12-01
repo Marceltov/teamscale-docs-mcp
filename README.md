@@ -255,6 +255,9 @@ no tokens, no identity headers, no per-client credentials. It is also
 effectively **read-only**: the only outbound calls it makes are `GET`s for the
 sitemap and individual pages from `DOCS_BASE_URL`.
 
+- Only addresses below `DOCS_BASE_URL` are read. A full `docs.teamscale.com` URL
+  is read from there by its path; any other address, a path with `..`, and a
+  redirect that leaves `DOCS_BASE_URL` is refused.
 - In the **self-hosted** topology ([Architecture](#architecture) option A), all
   traffic stays on your network: clients reach the sidecar, and the sidecar
   reads docs from your own Teamscale instance over the Docker network — nothing
