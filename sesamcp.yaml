@@ -1,0 +1,14 @@
+# https://sesamcp.marceltov.de/configuration/
+service_name: Teamscale Docs
+openapi:
+  # Every call is below this address: an instance's own documentation, or the public one.
+  api_url: ${DOCS_BASE_URL:-https://docs.teamscale.com}
+  spec: {file: /config/openapi.json}
+login:
+  oidc:
+    issuer: ${OIDC_ISSUER}
+    client_id: ${OIDC_CLIENT_ID}
+    client_secret: ${OIDC_CLIENT_SECRET}
+    name: ${OIDC_NAME:-Single sign-on}
+    scopes: [openid, profile, email]
+    allowed_groups: ["${OIDC_GROUP}"]
