@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Teamscale documentation",
+    "version": "1"
+  },
+  "paths": {
+    "/llms.txt": {
+      "get": {
+        "operationId": "list_documentation",
+        "summary": "The table of contents: every documentation page with its title and path.",
+        "responses": {
+          "200": {
+            "description": "The list",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/{page}.md": {
+      "get": {
+        "operationId": "get_documentation_page",
+        "summary": "One documentation page as Markdown.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A path from list_documentation without its leading slash and without .md, e.g. howto/integrating-with-claude-code"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The page",
+            "content": {
+              "text/markdown": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
