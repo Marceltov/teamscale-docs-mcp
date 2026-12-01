@@ -42,11 +42,11 @@ def test_parse_catalog_filters_by_section():
 
 
 async def test_fetch_sitemap_urls_parses_locs():
-    urls = await fetch_sitemap_urls(_client())
+    urls = await fetch_sitemap_urls(_client(), "https://docs.teamscale.com")
     assert len(urls) == 3
     assert "https://docs.teamscale.com/reference/rest-api/" in urls
 
 
 async def test_catalog_end_to_end():
-    entries = await catalog(_client())
+    entries = await catalog(_client(), "https://docs.teamscale.com")
     assert {e["section"] for e in entries} == {"introduction", "howto", "reference"}
