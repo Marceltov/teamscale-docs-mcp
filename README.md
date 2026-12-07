@@ -1,6 +1,6 @@
 # Teamscale Docs MCP
 
-[Teamscale](https://teamscale.com)'s documentation as two MCP tools, behind a sign-in. There is no code here: Teamscale serves its documentation as Markdown, and [Sesamcp](https://sesamcp.marceltov.de/) makes the tools from a config.
+[Teamscale](https://teamscale.com)'s documentation as two MCP tools, behind a sign-in. There is no code here: Teamscale serves its documentation as Markdown, and [SesaMCP](https://sesamcp.marceltov.de/) makes the tools from a config.
 
 | Tool | Reads |
 | --- | --- |
@@ -21,7 +21,7 @@ Needs Docker, an address with HTTPS in front, and an OpenID Connect provider (Au
    claude mcp add --transport http teamscale-docs https://teamscale-docs-mcp.example.com/mcp
    ```
 
-Other ways to sign in, such as a code by email: [Sesamcp's configuration](https://sesamcp.marceltov.de/configuration/), in `sesamcp.yaml`.
+Other ways to sign in, such as a code by email: [SesaMCP's configuration](https://sesamcp.marceltov.de/configuration/), in `sesamcp.yaml`.
 
 ## Coming from the image `ghcr.io/marceltov/teamscale-docs-mcp`
 
